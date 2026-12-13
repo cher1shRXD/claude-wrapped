@@ -1,0 +1,4 @@
+.vercel
+.DS_Store
+# 수집 스크립트가 저장하는 내 프롬프트 기록
+*.jsonl

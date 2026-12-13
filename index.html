@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- connect-src 'none': 이 페이지는 어디로도 데이터를 보낼 수 없음 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#ff4b2b">
+<meta name="referrer" content="no-referrer">
+<title>딸깍결산</title>
+<meta name="description" content="클로드, 코덱스, 커서, 안티그래비티한테 올해 뭐라고 했는지 카드로 뽑아드림. 업로드 없음.">
+<meta property="og:title" content="딸깍결산: 너 올해 AI한테 뭐라고 했어?">
+<meta property="og:description" content="붙여넣기 한 번이면 인스타 스토리 카드 완성. 기록은 브라우저 밖으로 안 나가요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ttalkkak-orpin.vercel.app/">
+<meta property="og:image" content="https://ttalkkak-orpin.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@500;700&display=swap">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<main id="home">
+  <section class="pitch">
+    <p class="brand">딸깍결산</p>
+    <h1>너 올해<br>AI한테<br>뭐라고 했어?</h1>
+    <p class="invite" hidden></p>
+    <div class="foot"><p class="lead">클로드 코드, 코덱스, 커서, 안티그래비티, 제미나이, 코파일럿에 친 말을 모아 인스타 스토리 카드로 뽑아드려요.</p><svg class="face" viewBox="0 0 100 150" aria-hidden="true"><path fill="#17120f" d="M0 0h100v150H0z"/><path fill="#fff6ec" d="M21 38h18v26H21zM61 38h18v26H61z"/><path fill="none" stroke="#fff6ec" stroke-width="5" d="M37 81a13 13 0 0 0 26 0"/></svg></div>
+  </section>
+  <section class="start">
+    <ol>
+      <li><div><b>터미널에 이거 치고</b>
+        <div class="os" role="group" aria-label="운영체제"><button data-os="mac">Mac</button><button data-os="win">Windows</button><button data-os="linux">Linux</button></div>
+        <div class="cmd"><code id="cmd"></code><button id="copy">복사</button></div>
+        <span class="hint">쓰는 도구의 기록을 전부 찾아 클립보드에 복사해요. 안 쓰는 건 알아서 건너뛰고요. <a href="collect.js" target="_blank">스크립트 내용 보기</a></span>
+        <details><summary>Node.js 없이 하나씩 복사하기</summary><div id="tools" class="os" role="group" aria-label="도구"></div><div class="cmd"><code id="only"></code><button id="copy1">복사</button></div><span id="why" class="hint"></span></details></div></li>
+      <li><div><b>여기서 <kbd id="key">⌘V</kbd></b><span>결과가 바로 나와요.</span></div></li>
+    </ol>
+    <div class="alt"><label class="btn" for="file">파일로 올리기</label><input id="file" type="file" accept=".jsonl,.json,.txt"><button id="demo" class="link">샘플 먼저 보기</button></div>
+    <p id="err" role="alert"></p>
+    <p class="safe">기록은 이 브라우저 안에서만 읽어요. 어디로도 보내지 않고, 공유 링크에는 통계와 닉네임만 들어가요.</p>
+    <p class="safe">Anthropic, OpenAI, Cursor, Google, Microsoft와 관계없는 비공식 프로젝트예요.</p>
+  </section>
+  <section id="mhome">
+    <div class="mtop"><p class="brand">딸깍결산</p><h1>너 올해<br>AI한테<br>뭐라고 했어?</h1><p class="invite" hidden></p></div>
+    <div class="body">
+      <svg viewBox="0 0 100 50" aria-hidden="true"><g class="eyes"><path d="M21 0h18v26H21zM61 0h18v26H61z"/></g><path class="mouth" d="M37 34a13 13 0 0 0 26 0"/></svg>
+      <p>대화 기록은 컴퓨터에 있어요. 컴퓨터에서 카드를 만들고, 폰으로 QR을 찍어 인스타에 올리세요.</p>
+      <button id="send" class="btn big">컴퓨터로 링크 보내기</button>
+      <button id="mdemo" class="btn ghost">샘플 카드 구경하기</button>
+      <small>기록은 어디로도 전송되지 않아요. Anthropic, OpenAI, Cursor, Google, Microsoft와 관계없는 비공식 프로젝트예요.</small>
+    </div>
+  </section>
+</main>
+<main id="show" hidden>
+  <div class="stage">
+    <div id="bars"></div>
+    <canvas id="cv" width="1080" height="1920" role="img" tabindex="0"></canvas>
+    <p id="guide" hidden><span class="pc">눌러서 다음 장 보기</span><span class="ph">톡 누르면 다음 장</span><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 8h20M13 1l7 7-7 7"/></svg></p>
+    <button id="prev" aria-label="이전 카드"></button><button id="next" aria-label="다음 카드"></button>
+  </div>
+  <aside>
+    <p id="sample" hidden>지어낸 샘플 데이터예요.</p>
+    <button id="share" class="btn big">인스타에 올리기</button>
+    <button id="mine" class="link">나도 만들기</button>
+    <button id="open" class="btn m" aria-label="더보기" aria-expanded="false" aria-controls="more"><i></i><i></i><i></i></button>
+    <button id="scrim" class="m" aria-label="닫기" hidden></button>
+    <div id="more">
+      <div class="row"><button id="all" class="btn">전부 저장</button><button id="link" class="btn">링크 복사</button></div>
+      <div id="own">
+        <div id="years" class="os" role="group" aria-label="연도" hidden></div>
+        <label class="field">카드에 넣을 이름<input id="nick" maxlength="12" placeholder="인스타 아이디" autocomplete="off" autocapitalize="off"></label>
+        <label class="check" id="revealbox"><input id="reveal" type="checkbox">최애 프로젝트 이름 공개</label>
+      </div>
+      <figure id="qrbox"><canvas id="qr" role="img" aria-label="폰에서 열기 QR 코드"></canvas><figcaption><b>폰으로 찍으면 인스타로 바로</b><span>폰에서 열고 올리기를 누르면 인스타 스토리를 고를 수 있어요.</span></figcaption></figure>
+    </div>
+    <p id="toast" role="status"></p>
+  </aside>
+</main>
+<dialog id="hold"><p>이미지를 길게 눌러 저장한 다음 인스타에 올리세요.</p><img id="holdimg" alt="저장할 카드"><button id="close" class="btn">닫기</button></dialog>
+<script src="qrcode.js"></script><script src="stats.js"></script><script src="cards.js"></script><script src="app.js"></script>
+</body></html>
